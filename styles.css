@@ -1,0 +1,272 @@
+/* VARIABLES BÁSICAS */
+:root {
+    --primary-color: #000;
+    --error-color: #e53e3e;
+    --border-color: #ccc;
+    --focus-color: #007bff; /* Usado para el estado de enfoque visible  */
+    --completed-color: #38a169;
+}
+
+/* ESTILOS GLOBALES */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #f7fafc;
+}
+
+/* CLASE DE ACCESIBILIDAD */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* ==================================== */
+/* CONTENEDOR PRINCIPAL (FLEXBOX) */
+/* ==================================== */
+
+.form-container {
+    display: flex;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+    max-width: 800px;
+    width: 90%;
+    padding: 30px;
+}
+
+.form-section {
+    flex: 2; /* Ocupa más espacio */
+    padding-right: 40px;
+}
+
+.progress-section {
+    flex: 1; /* Ocupa menos espacio */
+    padding-left: 40px;
+    border-left: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* ==================================== */
+/* ESTILOS DEL FORMULARIO */
+/* ==================================== */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 0.95em;
+    color: #333;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-sizing: border-box;
+}
+
+input:focus {
+    /* Estado de enfoque claro para accesibilidad  */
+    border-color: var(--focus-color);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+    outline: none;
+}
+
+/* Estado de Error */
+.has-error input {
+    border-color: var(--error-color);
+    box-shadow: 0 0 0 1px var(--error-color);
+}
+
+.error-message {
+    color: var(--error-color);
+    font-size: 0.8em;
+    margin-top: 5px;
+    font-weight: 500;
+}
+
+/* Password Toggle Button */
+.password-wrapper {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: #fff;
+}
+
+.password-wrapper input {
+    border: none;
+    flex-grow: 1;
+    /* Al usar flex, el input ya no necesita el 100% de ancho */
+    width: auto;
+}
+
+.password-wrapper input:focus {
+    box-shadow: none; /* Quitamos el box-shadow del input, lo pondremos en el wrapper */
+}
+
+.password-wrapper:focus-within {
+     /* Indicador de foco en el contenedor  */
+    border-color: var(--focus-color);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+.toggle-password {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 12px;
+    color: #888;
+    font-size: 18px;
+    line-height: 1;
+    transition: color 0.2s;
+}
+
+.toggle-password:hover {
+    color: var(--primary-color);
+}
+.toggle-password:focus {
+    /* Estado de enfoque para el botón de icono [cite: 34] */
+    outline: 2px solid var(--focus-color);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* Submit Button */
+.submit-button {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 30px;
+    transition: background-color 0.2s;
+}
+
+.submit-button:hover {
+    background-color: #333;
+}
+.submit-button:focus {
+    outline: 3px solid var(--focus-color);
+    outline-offset: 3px;
+}
+
+
+/* ==================================== */
+/* ESTILOS DEL PROGRESO (GRÁFICO) */
+/* ==================================== */
+
+.progress-heading {
+    font-size: 1.1em;
+    color: #444;
+    font-weight: 600;
+    margin-top: 15px;
+    margin-bottom: 30px;
+}
+
+/* Simulación de la barra de progreso circular usando CSS puro */
+.progress-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    /* Simulamos el círculo exterior con un color de fondo ligero */
+    background: conic-gradient(#000 65%, #eee 65%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    /* Esto crea el efecto de borde/relleno */
+    box-shadow: inset 0 0 0 8px #fff; 
+}
+
+.progress-circle::before {
+    content: '';
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    background-color: #fff;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.progress-text {
+    position: relative;
+    z-index: 2;
+    font-size: 2em;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+/* ==================================== */
+/* ESTILOS DEL ROADMAP (LISTA) */
+/* ==================================== */
+
+.roadmap-box {
+    background-color: #fafafa;
+    border-radius: 8px;
+    padding: 20px;
+    width: 100%;
+    text-align: left;
+}
+
+.roadmap-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.roadmap-list li {
+    font-size: 0.95em;
+    margin-bottom: 12px;
+    color: #333;
+    position: relative;
+}
+
+/* Estilo para los elementos completados */
+.roadmap-list li.completed {
+    color: #aaa; /* Color tenue como en la maqueta */
+    text-decoration: line-through; /* Línea de tachado */
+}
+
+/* Añadimos un pequeño círculo (o checkmark) para diferenciar */
+.roadmap-list li::before {
+    content: '•';
+    color: #ccc;
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+}
+
+.roadmap-list li.completed::before {
+    content: '✓';
+    color: var(--completed-color); /* Color verde para completado */
+    font-weight: bold;
+}
